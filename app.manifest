@@ -1,0 +1,56 @@
+{
+    "dependencies": null,
+    "incompatibleApps": null,
+    "info": {
+        "author": [
+            {
+                "company": null,
+                "email": "ali.zemour@gmail.com",
+                "name": "Ali Zemour"
+            }
+        ],
+        "classification": {
+            "categories": [
+                "Security, Fraud & Compliance"
+            ],
+            "developmentStatus": "Production/Stable",
+            "intendedAudience": "IT Professionals"
+        },
+        "commonInformationModels": null,
+        "description": "Collects the Windsurf Enterprise usage: per-user activity and credits, and Cascade runs, lines accepted, models and tool usage into Splunk, with checkpointing, retries on 429 and 5xx errors and proxy support.",
+        "id": {
+            "group": null,
+            "name": "TA-windsurf_analytics_for_splunk",
+            "version": "1.1.0"
+        },
+        "license": {
+            "name": "Apache License 2.0",
+            "text": "LICENSES/LICENSE.txt",
+            "uri": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "privacyPolicy": {
+            "name": null,
+            "text": null,
+            "uri": null
+        },
+        "releaseDate": null,
+        "releaseNotes": {
+            "name": "README",
+            "text": "README.txt",
+            "uri": null
+        },
+        "title": "Windsurf Team Analytics Add-on for Splunk"
+    },
+    "inputGroups": null,
+    "platformRequirements": null,
+    "schemaVersion": "2.0.0",
+    "supportedDeployments": [
+        "_standalone",
+        "_distributed",
+        "_search_head_clustering"
+    ],
+    "targetWorkloads": [
+        "_search_heads"
+    ],
+    "tasks": null
+}

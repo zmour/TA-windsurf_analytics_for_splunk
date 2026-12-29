@@ -1,0 +1,459 @@
+{
+    "meta": {
+        "name": "TA-windsurf_analytics_for_splunk",
+        "restRoot": "TA_windsurf_analytics_for_splunk",
+        "version": "1.1.0",
+        "displayName": "Windsurf Team Analytics Add-on for Splunk",
+        "schemaVersion": "0.0.10",
+        "supportedThemes": [
+            "light",
+            "dark"
+        ],
+        "_uccVersion": "6.6.1"
+    },
+    "pages": {
+        "configuration": {
+            "title": "Configuration",
+            "description": "Set up accounts, proxy and logging for the add-on.",
+            "tabs": [
+                {
+                    "name": "account",
+                    "title": "Account",
+                    "table": {
+                        "actions": [
+                            "edit",
+                            "delete",
+                            "clone"
+                        ],
+                        "header": [
+                            {
+                                "label": "Name",
+                                "field": "name"
+                            },
+                            {
+                                "label": "API base URL",
+                                "field": "base_url"
+                            }
+                        ]
+                    },
+                    "entity": [
+                        {
+                            "type": "text",
+                            "label": "Account name",
+                            "field": "name",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Start with a letter; letters, digits and underscores only.",
+                                    "pattern": "^[a-zA-Z]\\w*$"
+                                },
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length must be between 1 and 100.",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                }
+                            ],
+                            "help": "A unique name for this account."
+                        },
+                        {
+                            "type": "text",
+                            "label": "API base URL",
+                            "field": "base_url",
+                            "required": true,
+                            "defaultValue": "https://server.codeium.com",
+                            "help": "Leave the default for the vendor cloud; use your own URL if self-hosted",
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Must start with https://",
+                                    "pattern": "^https://[^\\s]+$"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Service key (Teams Read-only)",
+                            "field": "api_key",
+                            "encrypted": true,
+                            "required": true
+                        },
+                        {
+                            "type": "checkbox",
+                            "label": "Verify SSL certificate",
+                            "field": "verify_ssl",
+                            "defaultValue": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "proxy",
+                    "title": "Proxy",
+                    "entity": [
+                        {
+                            "type": "checkbox",
+                            "label": "Enable",
+                            "field": "proxy_enabled"
+                        },
+                        {
+                            "label": "Proxy Type",
+                            "type": "singleSelect",
+                            "required": false,
+                            "options": {
+                                "disableSearch": true,
+                                "autoCompleteFields": [
+                                    {
+                                        "value": "http",
+                                        "label": "http"
+                                    },
+                                    {
+                                        "value": "socks4",
+                                        "label": "socks4"
+                                    },
+                                    {
+                                        "value": "socks5",
+                                        "label": "socks5"
+                                    }
+                                ]
+                            },
+                            "defaultValue": "http",
+                            "field": "proxy_type"
+                        },
+                        {
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Max host length is 4096",
+                                    "minLength": 1,
+                                    "maxLength": 4096
+                                },
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Enter a host name or an IP address, without scheme.",
+                                    "pattern": "^[A-Za-z0-9][A-Za-z0-9.\\-:]*$"
+                                }
+                            ],
+                            "type": "text",
+                            "label": "Host",
+                            "field": "proxy_url",
+                            "required": true
+                        },
+                        {
+                            "type": "text",
+                            "label": "Port",
+                            "validators": [
+                                {
+                                    "type": "number",
+                                    "range": [
+                                        1,
+                                        65535
+                                    ],
+                                    "isInteger": true
+                                }
+                            ],
+                            "field": "proxy_port",
+                            "required": true
+                        },
+                        {
+                            "label": "Username",
+                            "type": "text",
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Max length of username is 50",
+                                    "minLength": 0,
+                                    "maxLength": 50
+                                }
+                            ],
+                            "field": "proxy_username"
+                        },
+                        {
+                            "label": "Password",
+                            "type": "text",
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Max length of password is 8192",
+                                    "minLength": 0,
+                                    "maxLength": 8192
+                                }
+                            ],
+                            "encrypted": true,
+                            "field": "proxy_password"
+                        },
+                        {
+                            "label": "Reverse DNS resolution",
+                            "type": "checkbox",
+                            "field": "proxy_rdns"
+                        }
+                    ]
+                },
+                {
+                    "name": "additional_parameters",
+                    "title": "Add-on Settings",
+                    "entity": [
+                        {
+                            "type": "text",
+                            "label": "Request timeout (seconds)",
+                            "field": "timeout",
+                            "required": false,
+                            "defaultValue": "60",
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "5 to 600",
+                                    "pattern": "^([5-9]|[1-9]\\d|[1-5]\\d\\d|600)$"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Max retries per call",
+                            "field": "max_retries",
+                            "required": false,
+                            "defaultValue": "3",
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "0 to 10",
+                                    "pattern": "^(10|[0-9])$"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "logging",
+                    "title": "Logging",
+                    "entity": [
+                        {
+                            "type": "singleSelect",
+                            "label": "Log level",
+                            "options": {
+                                "disableSearch": true,
+                                "autoCompleteFields": [
+                                    {
+                                        "value": "DEBUG",
+                                        "label": "DEBUG"
+                                    },
+                                    {
+                                        "value": "INFO",
+                                        "label": "INFO"
+                                    },
+                                    {
+                                        "value": "WARNING",
+                                        "label": "WARNING"
+                                    },
+                                    {
+                                        "value": "ERROR",
+                                        "label": "ERROR"
+                                    },
+                                    {
+                                        "value": "CRITICAL",
+                                        "label": "CRITICAL"
+                                    }
+                                ]
+                            },
+                            "defaultValue": "INFO",
+                            "field": "loglevel",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Log level must be one of: DEBUG, INFO, WARNING, ERROR, CRITICAL",
+                                    "pattern": "^DEBUG|INFO|WARNING|ERROR|CRITICAL$"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "inputs": {
+            "title": "Inputs",
+            "description": "Manage your data inputs.",
+            "table": {
+                "actions": [
+                    "edit",
+                    "delete",
+                    "clone"
+                ],
+                "header": [
+                    {
+                        "label": "Name",
+                        "field": "name"
+                    },
+                    {
+                        "label": "Account",
+                        "field": "account"
+                    },
+                    {
+                        "label": "Interval",
+                        "field": "interval"
+                    },
+                    {
+                        "label": "Index",
+                        "field": "index"
+                    },
+                    {
+                        "label": "Status",
+                        "field": "disabled"
+                    }
+                ]
+            },
+            "services": [
+                {
+                    "name": "windsurf_users",
+                    "title": "User activity",
+                    "inputHelperModule": "windsurf_users_helper",
+                    "entity": [
+                        {
+                            "type": "text",
+                            "label": "Name",
+                            "field": "name",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Start with a letter; letters, digits and underscores only.",
+                                    "pattern": "^[a-zA-Z]\\w*$"
+                                },
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length must be between 1 and 100.",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                }
+                            ]
+                        },
+                        {
+                            "type": "singleSelect",
+                            "label": "Account",
+                            "field": "account",
+                            "required": true,
+                            "options": {
+                                "referenceName": "account"
+                            }
+                        },
+                        {
+                            "type": "text",
+                            "label": "Group name (optional)",
+                            "field": "group_name",
+                            "required": false
+                        },
+                        {
+                            "type": "text",
+                            "field": "interval",
+                            "label": "Interval (seconds)",
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Interval (seconds) must be either a non-negative number, CRON interval or -1.",
+                                    "pattern": "^((?:-1|\\d+(?:\\.\\d+)?)|(([\\*\\d{1,2}\\,\\-\\/]+\\s){4}[\\*\\d{1,2}\\,\\-\\/]+))$"
+                                }
+                            ],
+                            "required": true,
+                            "defaultValue": "3600"
+                        },
+                        {
+                            "type": "singleSelect",
+                            "label": "Index",
+                            "field": "index",
+                            "defaultValue": "default",
+                            "required": true,
+                            "options": {
+                                "endpointUrl": "data/indexes",
+                                "denyList": "^_.*$",
+                                "createSearchChoice": true
+                            }
+                        },
+                        {
+                            "type": "text",
+                            "label": "Start (days back on first run)",
+                            "field": "start_days",
+                            "required": false,
+                            "defaultValue": "1",
+                            "help": "1 to 30"
+                        }
+                    ]
+                },
+                {
+                    "name": "windsurf_cascade",
+                    "title": "Cascade analytics",
+                    "inputHelperModule": "windsurf_cascade_helper",
+                    "entity": [
+                        {
+                            "type": "text",
+                            "label": "Name",
+                            "field": "name",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Start with a letter; letters, digits and underscores only.",
+                                    "pattern": "^[a-zA-Z]\\w*$"
+                                },
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length must be between 1 and 100.",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                }
+                            ]
+                        },
+                        {
+                            "type": "singleSelect",
+                            "label": "Account",
+                            "field": "account",
+                            "required": true,
+                            "options": {
+                                "referenceName": "account"
+                            }
+                        },
+                        {
+                            "type": "text",
+                            "label": "Group name (optional)",
+                            "field": "group_name",
+                            "required": false
+                        },
+                        {
+                            "type": "text",
+                            "field": "interval",
+                            "label": "Interval (seconds)",
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Interval (seconds) must be either a non-negative number, CRON interval or -1.",
+                                    "pattern": "^((?:-1|\\d+(?:\\.\\d+)?)|(([\\*\\d{1,2}\\,\\-\\/]+\\s){4}[\\*\\d{1,2}\\,\\-\\/]+))$"
+                                }
+                            ],
+                            "required": true,
+                            "defaultValue": "3600"
+                        },
+                        {
+                            "type": "singleSelect",
+                            "label": "Index",
+                            "field": "index",
+                            "defaultValue": "default",
+                            "required": true,
+                            "options": {
+                                "endpointUrl": "data/indexes",
+                                "denyList": "^_.*$",
+                                "createSearchChoice": true
+                            }
+                        },
+                        {
+                            "type": "text",
+                            "label": "Start (days back on first run)",
+                            "field": "start_days",
+                            "required": false,
+                            "defaultValue": "1",
+                            "help": "1 to 30"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}
